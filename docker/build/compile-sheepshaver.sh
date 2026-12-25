@@ -15,7 +15,7 @@ OPTS=(--with-x --without-esd --with-vdeplug)
 [ "$SKIP_BINCUE" = y ] || OPTS+=(--with-bincue)
 [ "$SKIP_VHD" = y ] || OPTS+=(--with-libvhd)
 [ "$SKIP_NATMEM" = y ] || OPTS+=(--enable-addressing=direct,0x10000000)
-# needs the branch lowmem-redirect of https://github.com/Korkman/macemu, which is part of its branch appimage
+# needs the branch lowmem-redirect of https://github.com/Korkman/macemu-cat7, which is part of its branch appimage
 [ "${LOWMEM_REDIRECT:-n}" != y ] || OPTS+=(--enable-lowmem-redirect)
 LIBS=-ldl ./configure "${OPTS[@]}"
 

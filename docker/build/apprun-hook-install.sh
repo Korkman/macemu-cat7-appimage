@@ -32,7 +32,7 @@
 	HERE=${SELF%/*}
 	APPDIR=${SELF%/*}
 	EXEC_PATH="$(dirname "$APPIMAGE")"
-	METAPREFIX="com.github.korkman.macemu"
+	METAPREFIX="com.github.korkman.macemu-cat7"
 	if [ -e "$HERE/BasiliskII.desktop" ]
 	then
 		PRODUCT="BasiliskII"
@@ -61,7 +61,7 @@
 	if [ "${1:-}" = "--install" ]
 	then
 		appBasename=$(basename "$APPIMAGE")
-		destFile="$binDir/${PRODUCT}.AppImage"
+		destFile="$binDir/${PRODUCT}-cat7.AppImage"
 		if [ "$destFile" != "$APPIMAGE" ]
 		then
 			printf "Installing to $destFile ..."
@@ -138,7 +138,7 @@
 		cat "$HERE/${PRODUCT}GUI.desktop.in" | sed "
 			s|%EXEC_NAME%|$APPIMAGE|;
 			s|%EXEC_PATH%|$EXEC_PATH|;
-			s|%APP_NAME%|${PRODUCT}|;
+			s|%APP_NAME%|${PRODUCT} cat7|;
 			s|%ICON_NAME%|${METAPREFIX}.${PRODUCT}|
 		" > $appsDir/${METAPREFIX}.${PRODUCT}.gui.desktop
 		
@@ -160,7 +160,7 @@
 		cat "$HERE/${PRODUCT}.desktop.in" | sed "
 			s|%EXEC_NAME%|$APPIMAGE|;
 			s|%EXEC_PATH%|$EXEC_PATH|;
-			s|%APP_NAME%|${PRODUCT}|;
+			s|%APP_NAME%|${PRODUCT} cat7|;
 			s|%ICON_NAME%|${METAPREFIX}.${PRODUCT}|
 		" > $appsDir/${METAPREFIX}.${PRODUCT}.desktop
 		

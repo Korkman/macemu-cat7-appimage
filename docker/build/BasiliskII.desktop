@@ -1,6 +1,6 @@
 [Desktop Entry]
 Type=Application
-Name=BasiliskII
+Name=BasiliskII cat7
 Comment=Open source classic 68k Mac OS emulator
 Icon=BasiliskII
 Exec=BasiliskII
@@ -10,13 +10,13 @@ Categories=Emulator;System;
 Actions=launch-skip-settings;launch-force-settings;launch-opengl;
 
 [Desktop Action launch-skip-settings]
-Name=Start BasiliskII (skip settings)
+Name=Start BasiliskII cat7 (skip settings)
 Exec=BasiliskII --nogui true
 
 [Desktop Action launch-force-settings]
-Name=Start BasiliskII (force settings)
+Name=Start BasiliskII cat7 (force settings)
 Exec=BasiliskII --nogui false
 
 [Desktop Action launch-opengl]
-Name=Start BasiliskII (opengl)
+Name=Start BasiliskII cat7 (opengl)
 Exec=BasiliskII --sdlrender opengl

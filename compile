@@ -12,7 +12,7 @@
 # local macemu source, in docker/build/macemu
 #   MACEMU_SOURCE=local ./compile x86_64
 # another branch or tag of the macemu source (default: appimage), or another repository with MACEMU_REPO
-#   MACEMU_REF=appimage-20261225-8fe06ea0 ./compile x86_64
+#   MACEMU_REF=appimage-<date>-<commit> ./compile x86_64
 # leave out the second SheepShaver x86_64 binary with low memory redirection (see docker/build/PATCHES.md)
 #   SKIP_LOWMEM_BINARY=y ./compile x86_64
 # build without running the tests in docker/build/tests
@@ -59,7 +59,7 @@
 	RELEASE_UPDATE_INFO="$(input UPDATE_INFO)" # where to find updates, without the file name
 	MACEMU_REPO_INPUT="$(input MACEMU_REPO)"
 	MACEMU_REF_INPUT="$(input MACEMU_REF)"
-	MACEMU_REPO="${MACEMU_REPO_INPUT:-${MACEMU_REPO:-https://github.com/Korkman/macemu}}"
+	MACEMU_REPO="${MACEMU_REPO_INPUT:-${MACEMU_REPO:-https://github.com/Korkman/macemu-cat7}}"
 	MACEMU_REF="${MACEMU_REF_INPUT:-${MACEMU_REF:-appimage}}"
 	MACEMU_GIT_ARGS="--depth 1 --branch $MACEMU_REF $MACEMU_REPO"
 	

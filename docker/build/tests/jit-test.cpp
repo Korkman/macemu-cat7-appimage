@@ -28,6 +28,7 @@ uint64 GetTicks_usec() { return 0; }
 bool PrefsFindBool(const char *) { return false; }
 struct powerpc_registers;
 void HandleInterrupt(powerpc_registers *) {}
+int NK2Syscall(uint32 *) { return -1; } // nanokernel2.cpp
 class basic_dyngen;
 void init_emul_op_trampolines(basic_dyngen &) {}
 

@@ -202,7 +202,7 @@ WORKDIR /usr/local/src/macemu
 
 # download macemu (BasiliskII and SheepShaver source)
 FROM buildenv AS buildenv-src-git
-ARG MACEMU_GIT_ARGS="--depth 1 --branch appimage https://github.com/Korkman/macemu"
+ARG MACEMU_GIT_ARGS="--depth 1 --branch appimage https://github.com/Korkman/macemu-cat7"
 # not used by the command, but a new value repeats it instead of using the cached result
 ARG MACEMU_COMMIT=""
 RUN git clone $MACEMU_GIT_ARGS macemu
@@ -399,6 +399,7 @@ RUN [ "$PACKAGING" != "linuxdeploy" ] || linuxdeploy \
 	--executable ./SheepShaver \
 	--executable /usr/bin/xsel \
 	--library /usr/lib/$(</ARCHDIR)libXtst.so.6 \
+	--library /usr/lib/$(</ARCHDIR)libusb-1.0.so.0 \
 	--library /usr/local/lib/libdecor-0.so.0 \
 	--deploy-deps-only AppDir/usr/lib/libdecor/plugins-1/libdecor-cairo.so \
 	--library /usr/lib/$(</ARCHDIR)libpango-1.0.so.0 \

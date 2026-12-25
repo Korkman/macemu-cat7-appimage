@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <component type="desktop-application">
-  <id>com.github.korkman.macemu.basiliskii</id>
+  <id>com.github.korkman.macemu-cat7.basiliskii</id>
   <metadata_license>FSFAP</metadata_license>
   <project_license>GPL-2.0</project_license>
-  <name>Basilisk II</name>
+  <name>Basilisk II cat7</name>
   <summary>Open source classic 68k Macintosh II emulator</summary>
 
   <description>
@@ -26,11 +26,11 @@
       <li>Uses UAE 68k emulation</li>
     </ul>
     <p>
-      Authorship: This build was compiled by https://github.com/Korkman/macemu-appimage-builder from https://github.com/kanjitalk755/macemu which is a fork of the official https://github.com/cebix/macemu.
+      Authorship: This build was compiled by https://github.com/Korkman/macemu-cat7-appimage from https://github.com/cat7/macemu-cat7, an experimental version of https://github.com/kanjitalk755/macemu, which is a fork of the official https://github.com/cebix/macemu.
     </p>
   </description>
 
-  <launchable type="desktop-id">com.github.korkman.macemu.basiliskii.desktop</launchable>
+  <launchable type="desktop-id">com.github.korkman.macemu-cat7.basiliskii.desktop</launchable>
 
   <screenshots>
     <screenshot type="default">
@@ -43,7 +43,7 @@
     </screenshot>
   </screenshots>
 
-  <url type="homepage">https://github.com/Korkman/macemu-appimage-builder</url>
+  <url type="homepage">https://github.com/Korkman/macemu-cat7-appimage</url>
   <url type="help">https://www.emaculation.com/doku.php/sheepshaver_basiliskii_linux</url>
 
   <provides>

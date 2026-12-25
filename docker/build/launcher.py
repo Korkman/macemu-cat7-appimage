@@ -125,7 +125,7 @@ def message_box(text):
     from tkinter import ttk
 
     root = new_dialog()
-    root.title("SheepShaver")
+    root.title("SheepShaver cat7")
     root.resizable(False, False)
     frame = ttk.Frame(root, padding=16)
     frame.grid(sticky="nsew")
@@ -177,7 +177,7 @@ def ask_password(user):
     from tkinter import ttk
 
     root = new_dialog()
-    root.title("SheepShaver")
+    root.title("SheepShaver cat7")
     root.resizable(False, False)
     frame = ttk.Frame(root, padding=16)
     frame.grid(sticky="nsew")
@@ -254,7 +254,7 @@ def ask_choice(keys, saved_mode, skip, intro):
     from tkinter import ttk
 
     root = new_dialog()
-    root.title("SheepShaver")
+    root.title("SheepShaver cat7")
     root.resizable(False, False)
     frame = ttk.Frame(root, padding=16)
     frame.grid(sticky="nsew")
@@ -296,7 +296,7 @@ def ask_choice(keys, saved_mode, skip, intro):
 
 def saved_choice_path():
     base = os.environ.get("XDG_CONFIG_HOME") or os.path.join(os.path.expanduser("~"), ".config")
-    return os.path.join(base, "SheepShaver", "appimage-mmap-mode")
+    return os.path.join(base, "SheepShaver-cat7", "appimage-mmap-mode")
 
 
 def read_saved():

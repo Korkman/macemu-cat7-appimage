@@ -9,17 +9,17 @@ If you want to tinker with the code or just dislike downloading binaries from st
   <br>(for Debian: `apt-get install qemu-user-static`)
 * AppImageLauncher NOT installed ([interferes](https://github.com/TheAssassin/AppImageLauncher/issues/407) with running AppImages inside containers)
 
-If you don't meet the prerequisites, the [Dockerfile](https://github.com/Korkman/macemu-appimage-builder/blob/main/docker/Dockerfile) might still be of help.
+If you don't meet the prerequisites, the [Dockerfile](https://github.com/Korkman/macemu-cat7-appimage/blob/main/docker/Dockerfile) might still be of help.
 
 ### Compile
 ```
-git clone https://github.com/Korkman/macemu-appimage-builder.git
-cd macemu-appimage-builder
+git clone https://github.com/Korkman/macemu-cat7-appimage.git
+cd macemu-cat7-appimage
 ./compile
 ```
 The process will delete all files in the directory "output" and produce a new build.
 `compile` takes up to three optional arguments: platform, "debug" and target stage.
-Platform choices can be found within `compile`, target stage choices within the Dockerfile.
+Platform choices can be found within `compile` (only x86_64 is released and tested), target stage choices within the Dockerfile.
 Examples:
 ```
 # build combined package for x86_64
@@ -50,21 +50,28 @@ and untagged images)
 ### The build process explained
 Builds are done through use of a Dockerfile. The script `compile` passes configuration variables to `podman build`. This makes the base distribution easily swappable (as long as it's Debian based) and keeps build dependencies in easy to purge containers. Also each step inside the Dockerfile is cached, so iterations are quick when something breaks or changes are made.
 
+### Relation to macemu-appimage-builder
+This repository is a copy of [macemu-appimage-builder](https://github.com/Korkman/macemu-appimage-builder) with a different emulator source and different names. To take over its changes:
+```
+git fetch https://github.com/Korkman/macemu-appimage-builder.git main
+git merge FETCH_HEAD
+```
+
 ### Emulator source
-The emulators are built from the branch `appimage` of [Korkman/macemu](https://github.com/Korkman/macemu), a fork which follows [kanjitalk755/macemu](https://github.com/kanjitalk755/macemu) and adds a few changes. [PATCHES.md](docker/build/PATCHES.md) describes them.
+The emulators are built from the branch `appimage` of [Korkman/macemu-cat7](https://github.com/Korkman/macemu-cat7), which follows [cat7/macemu-cat7](https://github.com/cat7/macemu-cat7) and adds a few changes. [PATCHES.md](docker/build/PATCHES.md) describes them.
 
 To build something else:
 ```
 # another branch or tag, for example an earlier version of the source
-MACEMU_REF=appimage-20261225-8fe06ea0 ./compile x86_64
-# upstream without our changes
-MACEMU_REPO=https://github.com/kanjitalk755/macemu MACEMU_REF=master SKIP_LOWMEM_BINARY=y ./compile x86_64
+MACEMU_REF=appimage-<date>-<commit> ./compile x86_64
+# cat7's source without our changes
+MACEMU_REPO=https://github.com/cat7/macemu-cat7 MACEMU_REF=usb-passthrough SKIP_LOWMEM_BINARY=y ./compile x86_64
 # your own copy of the source, in docker/build/macemu
 MACEMU_SOURCE=local ./compile x86_64
 ```
 
 ### Releases
-The workflow [release.yml](.github/workflows/release.yml) checks daily whether the emulator source or the files which affect the build have changed. If so, it builds all platforms and publishes them together as the release `continuous`. If one build fails, nothing is published and the next run tries again.
+The workflow [release.yml](.github/workflows/release.yml) checks daily whether the emulator source or the files which affect the build have changed. If so, it builds the platforms listed in the workflow (x86_64) and publishes them as the prerelease `continuous`. If one build fails, nothing is published and the next run tries again.
 
 All platforms of a release are built with the same fixed versions. The file `sources.txt` in the release lists them, and the check compares with it. Updated packages of the base distributions do not start a build. To include them, start the workflow by hand with "force". "Manual compile platform" builds a single platform without publishing it, the result is attached to the workflow run.
 

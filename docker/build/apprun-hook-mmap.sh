@@ -69,7 +69,7 @@
 			echo "    skip starts SheepShaver without changes."
 		fi
 		echo "    ask shows the dialog whenever low memory is blocked. Default: the choice saved with"
-		echo "    \"Do not show this again\" (~/.config/SheepShaver/appimage-mmap-mode), else ask."
+		echo "    \"Do not show this again\" (~/.config/SheepShaver-cat7/appimage-mmap-mode), else ask."
 		echo "  --su-elevator=sudo|pkexec (MACEMU_SU_ELEVATOR)"
 		echo "    Force the elevation tool. Default: pkexec, then sudo."
 		echo "  --no-mmap-check (MACEMU_MMAP_CHECK=0)"

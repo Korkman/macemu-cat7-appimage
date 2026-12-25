@@ -1,3 +1,3 @@
-This is an automated build of SheepShaver and BasiliskII as AppImages for 32-/64-bit x86 and 64-bit ARM Linux, created when the emulators or the build change. If the continuous release does not work for you, try a snapshot build instead.
+**Experimental.** This is an automated build of [cat7's version](https://github.com/cat7/macemu-cat7) of SheepShaver and BasiliskII as AppImages for 64-bit x86 Linux, created when the emulators or the build change. For everyday use, take the [regular AppImages](https://github.com/Korkman/macemu-appimage-builder/releases). Work on copies of your disk images.
 
-To build your own and for more information on how to use the contained files, see [README.md](https://github.com/Korkman/macemu-appimage-builder/blob/main/README.md)
+See [README.md](https://github.com/Korkman/macemu-cat7-appimage/blob/main/README.md) for what works on Linux and where to report problems.

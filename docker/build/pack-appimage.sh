@@ -13,7 +13,7 @@ find AppDir -exec touch --no-dereference --date="@$SOURCE_DATE_EPOCH" {} +
 # lets AppImage tools find updates (releases only)
 if [ -n "${RELEASE_UPDATE_INFO:-}" ]
 then
-	export LDAI_UPDATE_INFORMATION="$RELEASE_UPDATE_INFO|$NAME-$LXDEPLOY_ARCH.AppImage.zsync"
+	export LDAI_UPDATE_INFORMATION="$RELEASE_UPDATE_INFO|$NAME-cat7-$LXDEPLOY_ARCH.AppImage.zsync"
 fi
 export LDAI_RUNTIME_FILE=/usr/local/share/appimage-runtime
 export LDAI_OUTPUT="$NAME.AppImage"

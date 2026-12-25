@@ -54,7 +54,7 @@ jobs:
           mkdir dist
           for app in SheepShaver BasiliskII; do
             if [ -e "output/$app.AppImage" ]; then
-              mv "output/$app.AppImage" "dist/$app-$PLATFORM.AppImage"
+              mv "output/$app.AppImage" "dist/$app-cat7-$PLATFORM.AppImage"
             fi
           done
 

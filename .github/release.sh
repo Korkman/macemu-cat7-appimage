@@ -8,8 +8,8 @@
 set -euo pipefail
 
 cd "$(dirname "$(readlink -f "$0")")/.."
-REPO="${GITHUB_REPOSITORY:-Korkman/macemu-appimage-builder}"
-UPSTREAM="kanjitalk755/macemu"
+REPO="${GITHUB_REPOSITORY:-Korkman/macemu-cat7-appimage}"
+UPSTREAM="cat7/macemu-cat7"
 
 fail() { echo "::error::$*" >&2; exit 1; }
 value() { sed -n "s/^$1=//p" "$2"; }
@@ -25,7 +25,7 @@ check() {
 	# everything in this repository which affects the build
 	key=$(git ls-files -s compile docker | grep -v '\.md$' | sha256sum | cut -c1-16)
 	upstream=$(curl -fsSL ${GITHUB_TOKEN:+-H "Authorization: Bearer $GITHUB_TOKEN"} \
-		"https://api.github.com/repos/${macemu#https://github.com/}/compare/${UPSTREAM%/*}:master...$commit" | jq -r .merge_base_commit.sha)
+		"https://api.github.com/repos/${macemu#https://github.com/}/compare/usb-passthrough...$commit" | jq -r .merge_base_commit.sha)
 	sdl=$(sed -n 's/.*--branch release-\(3[0-9.]*\) .*SDL.*/\1/p' docker/Dockerfile)
 
 	tmp=$(mktemp -d)
@@ -70,7 +70,7 @@ notes() {
 		### Built from
 		| | Version |
 		|---|---|
-		| Upstream macemu | [${upstream:0:8}](https://github.com/$UPSTREAM/commit/$upstream) |
+		| cat7's macemu | [${upstream:0:8}](https://github.com/$UPSTREAM/commit/$upstream) |
 		| With our changes | [$(value MACEMU_REF "$new")]($macemu/tree/$(value MACEMU_REF "$new")) ([what they are](https://github.com/$REPO/blob/$builder/docker/build/PATCHES.md)) |
 		| This repository | [${builder:0:7}](https://github.com/$REPO/commit/$builder) |
 		| SDL | $(value SDL_VERSION "$new") |
@@ -79,9 +79,9 @@ notes() {
 		echo
 		echo "### Changes since the previous build"
 		if [ "$upstream_old" = "$upstream" ]; then
-			echo "- Upstream macemu: none"
+			echo "- cat7's macemu: none"
 		else
-			echo "- [Upstream macemu](https://github.com/$UPSTREAM/compare/$upstream_old...$upstream)"
+			echo "- [cat7's macemu](https://github.com/$UPSTREAM/compare/$upstream_old...$upstream)"
 		fi
 		if [ "$(value MACEMU_COMMIT "$old")" != "$(value MACEMU_COMMIT "$new")" ]; then
 			echo "- [macemu with our changes]($macemu/compare/$(value MACEMU_REF "$old")..$(value MACEMU_REF "$new"))"
@@ -99,7 +99,7 @@ notes() {
 		### Checking a download
 		\`SHA256SUMS\` contains the checksums. The AppImages and \`sources.txt\`, which lists the exact source versions, also have a signed attestation, which shows that they were built by this repository on GitHub. Check them with the [GitHub CLI](https://cli.github.com/):
 		\`\`\`
-		gh attestation verify SheepShaver-x86_64.AppImage -R $REPO
+		gh attestation verify SheepShaver-cat7-x86_64.AppImage -R $REPO
 		\`\`\`
 	NOTES
 }

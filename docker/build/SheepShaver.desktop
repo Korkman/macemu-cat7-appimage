@@ -1,6 +1,6 @@
 [Desktop Entry]
 Type=Application
-Name=SheepShaver
+Name=SheepShaver cat7
 Comment=Open source classic PowerPC Mac OS emulator
 Icon=SheepShaver
 Exec=SheepShaver
@@ -10,13 +10,13 @@ Categories=Emulator;System;
 Actions=launch-skip-settings;launch-force-settings;launch-opengl;
 
 [Desktop Action launch-skip-settings]
-Name=Start SheepShaver (skip settings)
+Name=Start SheepShaver cat7 (skip settings)
 Exec=SheepShaver --nogui true
 
 [Desktop Action launch-force-settings]
-Name=Start SheepShaver (force settings)
+Name=Start SheepShaver cat7 (force settings)
 Exec=SheepShaver --nogui false
 
 [Desktop Action launch-opengl]
-Name=Start SheepShaver (opengl)
+Name=Start SheepShaver cat7 (opengl)
 Exec=SheepShaver --sdlrender opengl

@@ -1,12 +1,12 @@
 name: Release
 
-# Builds all AppImages and publishes them together as the release "continuous".
+# Builds the AppImages and publishes them together as the release "continuous".
 # Only runs the builds if the source or this repository's build files changed since the last release.
 
 on:
   schedule:
-    # daily, one hour after Korkman/macemu syncs with upstream
-    - cron:  '17 5 * * *'
+    # daily, one hour after Korkman/macemu-cat7 syncs with upstream
+    - cron:  '37 5 * * *'
   workflow_dispatch:
     inputs:
       force:
@@ -40,15 +40,11 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        platform: [x86_64, i386, aarch64]
-        include:
-          - platform: aarch64
-            runner: ubuntu-24.04-arm
+        platform: [x86_64] # also change the list in the job release
     uses: ./.github/workflows/compile-platform.yml
     with:
       platform: ${{ matrix.platform }}
       target_stage: combined # both emulators, so they share the packages and SDL
-      runner: ${{ matrix.runner || 'ubuntu-latest' }}
       sources: ${{ needs.check.outputs.sources }}
 
   # only runs if all builds succeeded
@@ -77,8 +73,8 @@ jobs:
           sudo apt-get update -q && sudo apt-get install -qy zsync
           cd dist
           for app in SheepShaver BasiliskII; do
-            for platform in x86_64 i386 aarch64; do
-              file="$app-$platform.AppImage"
+            for platform in x86_64; do
+              file="$app-cat7-$platform.AppImage"
               readelf -p .upd_info "$file" | grep -F "|continuous|$file.zsync"
               # for updates in place, which only download the changed parts
               zsyncmake -u "$file" -o "$file.zsync" "$file"
@@ -98,11 +94,11 @@ jobs:
       - name: Publish
         run: |
           gh release view continuous --json tagName > /dev/null 2>&1 || \
-            gh release create continuous --target "$GITHUB_SHA" --title "Continuous release" --notes ""
+            gh release create continuous --target "$GITHUB_SHA" --prerelease --title "Continuous release (experimental)" --notes ""
           gh release download continuous --pattern sources.txt --output old-sources.txt || touch old-sources.txt
           .github/release.sh notes dist/sources.txt old-sources.txt > notes.md
           gh release upload continuous --clobber dist/*.AppImage dist/*.zsync dist/SHA256SUMS
           gh api --silent -X PATCH "repos/$GITHUB_REPOSITORY/git/refs/tags/continuous" -f sha="$GITHUB_SHA" -F force=true
-          gh release edit continuous --title "Continuous release" --notes-file notes.md
+          gh release edit continuous --prerelease --title "Continuous release (experimental)" --notes-file notes.md
           # Last, because the check compares with it: if something above fails, the next run tries again
           gh release upload continuous --clobber dist/sources.txt

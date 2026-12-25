@@ -41,6 +41,9 @@ for binary in $BINARIES; do
 done
 [ "$LOWMEM_BINARY" = y ] || result "no patched binary" "" "$(ls "$APPDIR/usr/bin" | grep lowmem || true)"
 
+# linked for USB pass-through, but linuxdeploy leaves it out by default and not every system has it
+result "libusb is bundled" libusb-1.0.so.0 "$(cd "$APPDIR/usr/lib" && ls libusb-1.0.so.0 2> /dev/null || true)"
+
 ### launcher.py, with the bundled Python
 if [ "$LOWMEM_SETUP" = y ]; then
 	status=0
@@ -122,7 +125,7 @@ if [ "$LOWMEM_BINARY" = y ]; then
 	launch "ask overrides the remembered choice" "$DIALOG; $PATCHED; 7" blocked --mmap-mode=ask
 	forget; launch "remember a root option" "$DIALOG; ROOT all-until-exit; $REGULAR; 7" blocked TEST_PICK=all-until-exit TEST_REMEMBER=1
 	launch "remembered root option" "ROOT all-until-exit; $REGULAR; 7" blocked
-	forget; mkdir -p "$T/config/SheepShaver"; printf 'skip\nskip\n' > "$T/config/SheepShaver/appimage-mmap-mode"
+	forget; mkdir -p "$T/config/SheepShaver-cat7"; printf 'skip\nskip\n' > "$T/config/SheepShaver-cat7/appimage-mmap-mode"
 	launch "saved skip runs the patched binary" "$PATCHED; 7" blocked
 	forget; launch "patched mode" "$PATCHED; 7" allowed --mmap-mode=patched
 	launch "no check, blocked" "$PATCHED; 7" blocked --no-mmap-check
