@@ -7,9 +7,10 @@ The AppImages are built from the branch `appimage` of [Korkman/macemu-cat7](http
 | [phantom-keys](https://github.com/Korkman/macemu-cat7/commits/phantom-keys) | BasiliskII and SheepShaver, all platforms |
 | [jit-preserve-r15](https://github.com/Korkman/macemu-cat7/commits/jit-preserve-r15) | SheepShaver x86_64 |
 | [lowmem-redirect](https://github.com/Korkman/macemu-cat7/commits/lowmem-redirect) | `SheepShaver-lowmem`, the second SheepShaver binary in the x86_64 AppImage |
+| [bundled-keycodes](https://github.com/Korkman/macemu-cat7/commits/bundled-keycodes) | BasiliskII and SheepShaver, all platforms |
 | [own-settings](https://github.com/Korkman/macemu-cat7/commits/own-settings) | BasiliskII and SheepShaver on Linux |
 
-The first three are the same as in the regular AppImages, whose [PATCHES.md](https://github.com/Korkman/macemu-appimage-builder/blob/main/docker/build/PATCHES.md) describes them, with benchmarks. The benchmarks were not repeated with cat7's version.
+The first four are the same as in the regular AppImages, whose [PATCHES.md](https://github.com/Korkman/macemu-appimage-builder/blob/main/docker/build/PATCHES.md) describes them, with benchmarks. The benchmarks were not repeated with cat7's version.
 
 A workflow in that repository merges them with cat7's branch daily. If a branch no longer merges, the workflow fails and `appimage` stays at its last version, so builds continue with older source. The [README](https://github.com/Korkman/macemu-cat7/blob/sync/README.md) there explains how to change, add or remove a branch. Each AppImage contains the exact commit it was built from in `usr/local/share/version-macemu`.
 
