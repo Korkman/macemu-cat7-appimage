@@ -94,11 +94,11 @@ jobs:
       - name: Publish
         run: |
           gh release view continuous --json tagName > /dev/null 2>&1 || \
-            gh release create continuous --target "$GITHUB_SHA" --prerelease --title "Continuous release (experimental)" --notes ""
+            gh release create continuous --target "$GITHUB_SHA" --prerelease --title "Continuous release (cat7's version)" --notes ""
           gh release download continuous --pattern sources.txt --output old-sources.txt || touch old-sources.txt
           .github/release.sh notes dist/sources.txt old-sources.txt > notes.md
           gh release upload continuous --clobber dist/*.AppImage dist/*.zsync dist/SHA256SUMS
           gh api --silent -X PATCH "repos/$GITHUB_REPOSITORY/git/refs/tags/continuous" -f sha="$GITHUB_SHA" -F force=true
-          gh release edit continuous --prerelease --title "Continuous release (experimental)" --notes-file notes.md
+          gh release edit continuous --prerelease --title "Continuous release (cat7's version)" --notes-file notes.md
           # Last, because the check compares with it: if something above fails, the next run tries again
           gh release upload continuous --clobber dist/sources.txt

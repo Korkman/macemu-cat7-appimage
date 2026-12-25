@@ -2,7 +2,7 @@
 
 [![Release](https://github.com/Korkman/macemu-cat7-appimage/actions/workflows/release.yml/badge.svg)](https://github.com/Korkman/macemu-cat7-appimage/actions/workflows/release.yml)
 
-**Experimental** AppImages of the classic Macintosh emulators SheepShaver (PowerPC Macs) and BasiliskII (68k Macs) for 64-bit x86 Linux, built from [cat7's version](https://github.com/cat7/macemu-cat7) with [a few changes](docker/build/PATCHES.md).
+AppImages of the classic Macintosh emulators SheepShaver (PowerPC Macs) and BasiliskII (68k Macs) with cat7's **experimental enhancements**, for 64-bit x86 Linux. They are built from [cat7's version](https://github.com/cat7/macemu-cat7) with [a few changes](docker/build/PATCHES.md).
 
 For everyday use, take the [regular AppImages](https://github.com/Korkman/macemu-appimage-builder). cat7's version has many new features, for example Mac OS 9.1 and 9.2 in SheepShaver, but cat7 develops it on macOS and Windows and it has seen little use on Linux. **Work on copies of your disk images.**
 
