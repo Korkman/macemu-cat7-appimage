@@ -7,7 +7,11 @@ AppImages of the classic Macintosh emulators SheepShaver (PowerPC Macs) and Basi
 For everyday use, take the [regular AppImages](https://github.com/Korkman/macemu-appimage-builder). cat7's version has many new features, for example Mac OS 9.1 and 9.2 in SheepShaver, but cat7 develops it on macOS and Windows and it has seen little use on Linux. **Work on copies of your disk images.**
 
 ## Usage
-Download the [latest builds](https://github.com/Korkman/macemu-cat7-appimage/releases), then:
+Download the AppImages from one of these:
+- [Latest release](https://github.com/Korkman/macemu-cat7-appimage/releases/latest): the same version as cat7's newest release.
+- [Continuous release](https://github.com/Korkman/macemu-cat7-appimage/releases/tag/continuous): cat7's newest development version, updated daily if something changed.
+
+Then:
 ```
 chmod +x ./SheepShaver-cat7-x86_64.AppImage
 ./SheepShaver-cat7-x86_64.AppImage

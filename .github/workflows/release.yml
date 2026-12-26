@@ -1,7 +1,8 @@
 name: Release
 
-# Builds the AppImages and publishes them together as the release "continuous".
-# Only runs the builds if the source or this repository's build files changed since the last release.
+# Builds the AppImages and publishes them together. Each run decides what to build:
+# - If cat7 has a new release, or edited the newest one: a release named after its date.
+# - Otherwise, if the development version or this repository's build files changed: the prerelease "continuous".
 
 on:
   schedule:
@@ -9,10 +10,11 @@ on:
     - cron:  '37 5 * * *'
   workflow_dispatch:
     inputs:
-      force:
-        description: "Build and release even if nothing changed"
-        type: boolean
-        default: false
+      build:
+        description: "What to build. auto: only what changed"
+        type: choice
+        options: [auto, release, continuous]
+        default: auto
 
 permissions:
   contents: read
@@ -25,13 +27,15 @@ jobs:
     runs-on: ubuntu-latest
     outputs:
       build: ${{ steps.check.outputs.build }}
+      tag: ${{ steps.check.outputs.tag }}
+      title: ${{ steps.check.outputs.title }}
       sources: ${{ steps.check.outputs.sources }}
     steps:
       - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
       - id: check
         env:
           GITHUB_TOKEN: ${{ github.token }}
-          FORCE: ${{ inputs.force }}
+          BUILD: ${{ inputs.build || 'auto' }}
         run: .github/release.sh check
 
   build:
@@ -57,6 +61,8 @@ jobs:
       attestations: write     # store the attestations
     env:
       GH_TOKEN: ${{ github.token }}
+      TAG: ${{ needs.check.outputs.tag }}
+      TITLE: ${{ needs.check.outputs.title }}
       SOURCES: ${{ needs.check.outputs.sources }}
     steps:
       - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
@@ -72,10 +78,11 @@ jobs:
         run: |
           sudo apt-get update -q && sudo apt-get install -qy zsync
           cd dist
+          if [ "$TAG" = continuous ]; then updates=continuous; else updates=latest; fi
           for app in SheepShaver BasiliskII; do
             for platform in x86_64; do
               file="$app-cat7-$platform.AppImage"
-              readelf -p .upd_info "$file" | grep -F "|continuous|$file.zsync"
+              readelf -p .upd_info "$file" | grep -F "|$updates|$file.zsync"
               # for updates in place, which only download the changed parts
               zsyncmake -u "$file" -o "$file.zsync" "$file"
             done
@@ -93,12 +100,18 @@ jobs:
 
       - name: Publish
         run: |
-          gh release view continuous --json tagName > /dev/null 2>&1 || \
-            gh release create continuous --target "$GITHUB_SHA" --prerelease --title "Continuous release (cat7's version)" --notes ""
-          gh release download continuous --pattern sources.txt --output old-sources.txt || touch old-sources.txt
-          .github/release.sh notes dist/sources.txt old-sources.txt > notes.md
-          gh release upload continuous --clobber dist/*.AppImage dist/*.zsync dist/SHA256SUMS
-          gh api --silent -X PATCH "repos/$GITHUB_REPOSITORY/git/refs/tags/continuous" -f sha="$GITHUB_SHA" -F force=true
-          gh release edit continuous --prerelease --title "Continuous release (cat7's version)" --notes-file notes.md
-          # Last, because the check compares with it: if something above fails, the next run tries again
-          gh release upload continuous --clobber dist/sources.txt
+          if [ "$TAG" = continuous ]; then kind=--prerelease; else kind=--latest; fi
+          if gh release view "$TAG" --json tagName > /dev/null 2>&1; then
+            gh release download "$TAG" --pattern sources.txt --output old-sources.txt || touch old-sources.txt
+            .github/release.sh notes dist/sources.txt old-sources.txt > notes.md
+            gh release upload "$TAG" --clobber dist/*.AppImage dist/*.zsync dist/SHA256SUMS
+            gh api --silent -X PATCH "repos/$GITHUB_REPOSITORY/git/refs/tags/$TAG" -f sha="$GITHUB_SHA" -F force=true
+            gh release edit "$TAG" "$kind" --title "$TITLE" --notes-file notes.md
+            # Last, because the check compares with it: if something above fails, the next run tries again
+            gh release upload "$TAG" --clobber dist/sources.txt
+          else
+            # a new release is compared to the one before
+            gh release download --pattern sources.txt --output old-sources.txt || touch old-sources.txt
+            .github/release.sh notes dist/sources.txt old-sources.txt > notes.md
+            gh release create "$TAG" --target "$GITHUB_SHA" "$kind" --title "$TITLE" --notes-file notes.md dist/*
+          fi

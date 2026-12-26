@@ -58,7 +58,7 @@ git merge FETCH_HEAD
 ```
 
 ### Emulator source
-The emulators are built from the branch `appimage` of [Korkman/macemu-cat7](https://github.com/Korkman/macemu-cat7), which follows [cat7/macemu-cat7](https://github.com/cat7/macemu-cat7) and adds a few changes. [PATCHES.md](docker/build/PATCHES.md) describes them.
+The emulators are built from the branch `appimage` of [Korkman/macemu-cat7](https://github.com/Korkman/macemu-cat7), which follows [cat7/macemu-cat7](https://github.com/cat7/macemu-cat7) and adds a few changes. The branch `appimage-release` has the newest release of cat7 with the same changes. [PATCHES.md](docker/build/PATCHES.md) describes them.
 
 To build something else:
 ```
@@ -71,9 +71,13 @@ MACEMU_SOURCE=local ./compile x86_64
 ```
 
 ### Releases
-The workflow [release.yml](.github/workflows/release.yml) checks daily whether the emulator source or the files which affect the build have changed. If so, it builds the platforms listed in the workflow (x86_64) and publishes them as the prerelease `continuous`. If one build fails, nothing is published and the next run tries again.
+The workflow [release.yml](.github/workflows/release.yml) runs daily and builds the platforms listed in it (x86_64) if one of these is the case:
+1. cat7 has published a new release or edited the newest one. cat7 releases the emulators separately, for example as `sheepshaver-2026-12-22` and `basiliskii-2026-12-22`. The AppImages of both become the release `2026-12-22`, and AppImage tools update them to the next release.
+2. Otherwise, if the development version or the files which affect the build have changed. The AppImages replace those of the prerelease `continuous`.
 
-All platforms of a release are built with the same fixed versions. The file `sources.txt` in the release lists them, and the check compares with it. Updated packages of the base distributions do not start a build. To include them, start the workflow by hand with "force". "Manual compile platform" builds a single platform without publishing it, the result is attached to the workflow run.
+If both are the case, the development version follows in the next run. If a build fails, nothing is published and the next run tries again. Changes in this repository do not rebuild a release, except when you start the workflow by hand and choose "release".
+
+All platforms of a release are built with the same fixed versions. The file `sources.txt` in the release lists them, and the check compares with it. Updated packages of the base distributions do not start a build. To include them, start the workflow by hand and choose "release" or "continuous". "Manual compile platform" builds a single platform without publishing it, the result is attached to the workflow run.
 
 ### Repeating the build of a release
 A build is repeatable: the same versions result in identical AppImages. So anyone can check that a release was built from the sources it names. Download `sources.txt` from the release, then:
